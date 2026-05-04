@@ -1,0 +1,588 @@
+:root {
+  --bg: #07111f;
+  --bg-2: #0d1b2f;
+  --card: rgba(255, 255, 255, 0.08);
+  --card-strong: rgba(255, 255, 255, 0.13);
+  --gold: #f3c969;
+  --gold-2: #e4a72f;
+  --text: #f7f8fb;
+  --muted: #b9c2d3;
+  --line: rgba(255, 255, 255, 0.16);
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(243, 201, 105, 0.15), transparent 35%),
+    linear-gradient(135deg, #050914, #07111f 48%, #0d1b2f);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 18px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(5, 9, 20, 0.72);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo {
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: var(--gold);
+  font-size: 1.1rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.nav-links a {
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+.hero {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 120px 7% 70px;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(5, 9, 20, 0.94) 0%, rgba(7, 17, 31, 0.85) 42%, rgba(7, 17, 31, 0.48) 100%),
+    url('https://commons.wikimedia.org/wiki/Special:FilePath/John%20von%20Neumann.jpg') center right / cover no-repeat;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border: 1px solid rgba(243, 201, 105, 0.24);
+  border-radius: 50%;
+  right: -170px;
+  bottom: -170px;
+  box-shadow: inset 0 0 80px rgba(243, 201, 105, 0.08);
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 1200px;
+  position: relative;
+  z-index: 2;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 1px solid rgba(243, 201, 105, 0.35);
+  border-radius: 999px;
+  background: rgba(243, 201, 105, 0.08);
+  color: var(--gold);
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 28px;
+}
+
+.tag span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 18px var(--gold);
+}
+
+.hero h1 {
+  max-width: 780px;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 8vw, 7.5rem);
+  line-height: 0.92;
+  letter-spacing: -3px;
+  margin-bottom: 24px;
+}
+
+.hero h1 strong {
+  color: var(--gold);
+}
+
+.hero p {
+  max-width: 660px;
+  color: var(--muted);
+  font-size: 1.15rem;
+  line-height: 1.75;
+  margin-bottom: 36px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 24px;
+  border-radius: 16px;
+  font-weight: 800;
+  transition: 0.3s;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), var(--gold-2));
+  color: #10131a;
+  box-shadow: 0 16px 35px rgba(243, 201, 105, 0.24);
+}
+
+.btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 45px rgba(243, 201, 105, 0.35);
+}
+
+.btn-ghost {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+}
+
+.btn-ghost:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-4px);
+}
+
+section {
+  padding: 90px 7%;
+  position: relative;
+}
+
+.section-head {
+  max-width: 880px;
+  margin-bottom: 48px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  margin-bottom: 14px;
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  line-height: 1;
+  margin-bottom: 18px;
+}
+
+.section-head p,
+.bio-text p,
+.card p,
+.timeline p,
+.curiosity p {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
+.bio-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 36px;
+  align-items: stretch;
+}
+
+.portrait-card {
+  min-height: 560px;
+  border-radius: 30px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+  background: url('https://commons.wikimedia.org/wiki/Special:FilePath/HD.3F.191%20%2811239892036%29.jpg') center / cover no-repeat;
+}
+
+.portrait-card::after {
+  content: '1903 - 1957';
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: rgba(5, 9, 20, 0.72);
+  backdrop-filter: blur(12px);
+  color: var(--gold);
+  font-weight: 900;
+  border: 1px solid rgba(243, 201, 105, 0.25);
+}
+
+.bio-text {
+  padding: 38px;
+  border-radius: 30px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.bio-text p + p {
+  margin-top: 20px;
+}
+
+.highlight-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.mini-stat {
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line);
+}
+
+.mini-stat strong {
+  display: block;
+  color: var(--gold);
+  font-size: 1.35rem;
+  margin-bottom: 5px;
+}
+
+.mini-stat span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.card {
+  padding: 28px;
+  border-radius: 28px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.18);
+  transition: 0.35s;
+  min-height: 300px;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(243, 201, 105, 0.18), transparent 38%);
+  opacity: 0;
+  transition: 0.35s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  background: var(--card-strong);
+  border-color: rgba(243, 201, 105, 0.35);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.icon {
+  position: relative;
+  z-index: 1;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(243, 201, 105, 0.22), rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(243, 201, 105, 0.25);
+  font-size: 1.8rem;
+  margin-bottom: 24px;
+}
+
+.card h3 {
+  position: relative;
+  z-index: 1;
+  font-size: 1.25rem;
+  margin-bottom: 14px;
+  color: var(--text);
+}
+
+.card p {
+  position: relative;
+  z-index: 1;
+}
+
+.timeline {
+  max-width: 980px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 24px;
+  width: 2px;
+  background: linear-gradient(var(--gold), rgba(255, 255, 255, 0.05));
+}
+
+.time-item {
+  position: relative;
+  padding-left: 72px;
+  margin-bottom: 28px;
+}
+
+.time-dot {
+  position: absolute;
+  left: 12px;
+  top: 4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 5px solid var(--bg);
+  box-shadow: 0 0 0 4px rgba(243, 201, 105, 0.18);
+}
+
+.time-box {
+  padding: 24px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--line);
+  transition: 0.3s;
+}
+
+.time-box:hover {
+  transform: translateX(8px);
+  border-color: rgba(243, 201, 105, 0.35);
+}
+
+.time-box span {
+  color: var(--gold);
+  font-weight: 900;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.time-box h3 {
+  margin-bottom: 8px;
+  font-size: 1.15rem;
+}
+
+.curiosity-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.curiosity {
+  padding: 28px;
+  border-radius: 26px;
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.04));
+}
+
+.curiosity strong {
+  display: block;
+  color: var(--gold);
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 1fr;
+  grid-auto-rows: 260px;
+  gap: 18px;
+}
+
+.photo {
+  border-radius: 28px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  transition: 0.4s;
+}
+
+.photo:hover {
+  transform: scale(1.025);
+  border-color: rgba(243, 201, 105, 0.45);
+}
+
+.photo.big {
+  grid-row: span 2;
+}
+
+.photo::after {
+  content: attr(data-label);
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(5, 9, 20, 0.75);
+  color: var(--gold);
+  font-weight: 800;
+  font-size: 0.85rem;
+  backdrop-filter: blur(10px);
+}
+
+.quote {
+  padding: 80px 7%;
+  background: linear-gradient(135deg, rgba(243, 201, 105, 0.14), rgba(255, 255, 255, 0.03));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+.quote blockquote {
+  max-width: 1000px;
+  margin: 0 auto;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 4rem);
+  line-height: 1.15;
+}
+
+.quote p {
+  color: var(--muted);
+  margin-top: 22px;
+  font-weight: 600;
+}
+
+footer {
+  padding: 42px 7%;
+  display: flex;
+  justify-content: space-between;
+  gap: 22px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  background: #040712;
+  border-top: 1px solid var(--line);
+}
+
+footer strong {
+  color: var(--gold);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 1020px) {
+  .cards,
+  .curiosity-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .navbar {
+    padding: 16px 5%;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .hero {
+    padding: 110px 5% 60px;
+    background:
+      linear-gradient(180deg, rgba(5, 9, 20, 0.9), rgba(5, 9, 20, 0.75)),
+      url('https://commons.wikimedia.org/wiki/Special:FilePath/John%20von%20Neumann.jpg') center / cover no-repeat;
+  }
+
+  section {
+    padding: 70px 5%;
+  }
+
+  .cards,
+  .curiosity-grid,
+  .highlight-row,
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .photo.big {
+    grid-row: span 1;
+  }
+
+  .portrait-card {
+    min-height: 420px;
+  }
+
+  .bio-text {
+    padding: 26px;
+  }
+
+  .hero h1 {
+    letter-spacing: -1.5px;
+  }
+}
